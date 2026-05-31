@@ -7,19 +7,30 @@
     "icon": "./assets/images/icon.png",
     "scheme": "landline",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.christian.landline",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Landline needs camera access for video calls.",
+        "NSMicrophoneUsageDescription": "Landline needs microphone access for live video calls.",
+        "NSLocationWhenInUseUsageDescription": "Landline needs your location to connect you with nearby conversations.",
+        "NSUserTrackingUsageDescription": "This identifier will be used to deliver personalized ads to you."
+      }
     },
     "android": {
+      "package": "com.christian.landline",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
-      },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      }
     },
     "web": {
       "output": "static",
@@ -38,11 +49,23 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-font",
+      "expo-localization",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Landline needs camera access for video calls."
+        }
+      ],
+      "react-native-google-mobile-ads"
     ],
     "experiments": {
-      "typedRoutes": true,
-      "reactCompiler": true
+      "typedRoutes": true
     }
+  },
+  "react-native-google-mobile-ads": {
+    "android_app_id": "ca-app-pub-1441015986309582~6116594660",
+    "ios_app_id": "ca-app-pub-1441015986309582~5068274282"
   }
 }

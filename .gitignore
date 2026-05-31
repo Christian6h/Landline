@@ -41,3 +41,12 @@ app-example
 # generated native folders
 /ios
 /android
+# (Keep whatever code is already at the top of your file)
+
+node_modules/
+.expo/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
